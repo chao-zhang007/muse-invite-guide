@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Token Calculator — Will the Free Weekly Allowance Cover You?</title>
+<meta name="description" content="Estimate your weekly Muse token use from daily conversation turns, document pages and scheduled tasks, and see whether a free weekly allowance is likely to be enough. Includes invite code RDEE0I.">
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}
+h1{font-size:28px;line-height:1.25}
+h2{font-size:20px;margin-top:36px}
+a{color:#0b5cad}
+.card{border:1px solid #ddd;border-radius:12px;padding:20px;margin:20px 0;background:#fafafa}
+label{display:block;font-weight:600;margin:16px 0 4px}
+input[type=number]{width:100%;box-sizing:border-box;padding:10px 12px;font-size:17px;border:1px solid #bbb;border-radius:8px}
+.hint{font-size:13px;color:#555;margin-top:2px}
+.presets button,.copybtn{padding:8px 14px;font-size:15px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer;margin-right:8px}
+.presets button:hover,.copybtn:hover{background:#eef4fb}
+.result{font-size:18px}
+.big{font-size:32px;font-weight:700}
+.bar{height:16px;background:#e5e5e5;border-radius:8px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:#2e7d32;width:0;transition:width .2s}
+.verdict{font-weight:700;padding:12px 14px;border-radius:8px;margin:14px 0}
+.ok{background:#e6f4ea;color:#14532d}.tight{background:#fef3c7;color:#713f12}.over{background:#fee2e2;color:#7f1d1d}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;font-size:15px}
+code{font-size:22px;font-weight:700;letter-spacing:2px;background:#fff;border:1px dashed #999;padding:6px 14px;border-radius:8px}
+small{color:#555}
+</style>
+</head>
+<body>
+<p><a href="./">&larr; Back to the Muse invite guide</a></p>
+<h1>Muse Token Calculator</h1>
+<p>How many tokens might you use in a week, and is a free weekly allowance likely to cover it? Enter your typical daily usage below. This is an order-of-magnitude estimate, not an official Muse figure — actual use depends on context length, tools, files and task complexity.</p>
+
+<div class="card">
+<div class="presets">
+<button type="button" data-preset="5,2,0">Light</button>
+<button type="button" data-preset="20,10,2">Moderate</button>
+<button type="button" data-preset="60,50,10">Heavy</button>
+</div>
+<label for="turns">Conversation turns per day</label>
+<input type="number" id="turns" min="0" step="1" value="20">
+<div class="hint">One turn = one message you send plus Muse's reply and any tool work it triggers.</div>
+<label for="pages">Document pages per day</label>
+<input type="number" id="pages" min="0" step="1" value="10">
+<div class="hint">Pages you ask Muse to read, summarise or answer questions about.</div>
+<label for="tasks">Scheduled tasks per day</label>
+<input type="number" id="tasks" min="0" step="1" value="2">
+<div class="hint">Automated runs, e.g. a morning briefing or a recurring research/checking job.</div>
+<label for="allowance">Free weekly allowance to compare against (tokens)</label>
+<input type="number" id="allowance" min="0" step="1000000" value="100000000">
+<div class="hint">Example only — this prefilled value is a placeholder, not an official Muse figure. Check your own allowance in the Muse app and edit this number to match.</div>
+</div>
+
+<div class="card result" aria-live="polite">
+<div>Estimated weekly token use (mid estimate)</div>
+<div class="big" id="weekly">—</div>
+<div id="range"></div>
+<div id="band"></div>
+<div class="bar"><div id="barfill"></div></div>
+<div id="pct"></div>
+<div class="verdict ok" id="verdict"></div>
+<table>
+<tr><th>Source</th><th>Per day</th><th>Per week (mid)</th></tr>
+<tr><td>Conversation turns</td><td id="d-turns"></td><td id="w-turns"></td></tr>
+<tr><td>Document pages</td><td id="d-pages"></td><td id="w-pages"></td></tr>
+<tr><td>Scheduled tasks</td><td id="d-tasks"></td><td id="w-tasks"></td></tr>
+</table>
+</div>
+
+<h2>Assumptions behind the estimate</h2>
+<p>These per-unit figures are rough planning assumptions chosen for this calculator, not published Muse rates. Agent-style turns and scheduled runs re-read context and tool results, so they cost far more than a plain chat reply.</p>
+<table>
+<tr><th>Unit</th><th>Low</th><th>Mid</th><th>High</th></tr>
+<tr><td>Conversation turn</td><td>50,000</td><td>200,000</td><td>600,000</td></tr>
+<tr><td>Document page</td><td>2,000</td><td>5,000</td><td>15,000</td></tr>
+<tr><td>Scheduled task run</td><td>100,000</td><td>500,000</td><td>2,000,000</td></tr>
+</table>
+<p>Usage bands used above: under 15M tokens/week = Light, 15M–70M = Moderate, over 70M = Heavy. Short plain-chat turns will land near the low end; long browsing, coding or multi-step agent tasks can exceed the high end. Always check your real usage and allowance in the Muse app.</p>
+
+<h2>Need more tokens? Redeem an invite code</h2>
+<div class="card">
+<p>Invite code: <code id="code">RDEE0I</code> <button type="button" class="copybtn" id="copy">Copy code</button> <span id="copied"></span></p>
+<p>According to the invite offer described in the guide, redeeming a code gives both you and the inviter 1B tokens. Steps:</p>
+<ol>
+<li>Open the Muse app and finish setting up your account.</li>
+<li>Within <strong>48 hours</strong> of joining, go to Settings and find the token / invite redemption entry.</li>
+<li>Enter the code <strong>RDEE0I</strong> exactly as shown and confirm.</li>
+<li>Check your token balance in the app to confirm the bonus arrived.</li>
+</ol>
+<p><small>Referral disclosure: this is the page author's personal invite code. If you redeem it, both you and the author receive the bonus described above, so the author benefits from your signup. This is an unofficial community page, not affiliated with Muse; offer terms, amounts and the 48-hour window can change — what the app shows at redemption time is what counts.</small></p>
+</div>
+
+<p><a href="./">&larr; Back to the Muse invite guide home</a></p>
+
+<script>
+var RATES={turns:{low:50000,mid:200000,high:600000},pages:{low:2000,mid:5000,high:15000},tasks:{low:100000,mid:500000,high:2000000}};
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+function fmt(n){if(n>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,'')+'B';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e3)return Math.round(n/1e3)+'K';return ''+Math.round(n);}
+function calc(){
+var counts={turns:num('turns'),pages:num('pages'),tasks:num('tasks')};
+var allowance=num('allowance');
+var totals={low:0,mid:0,high:0};
+for(var k in counts){for(var r in totals){totals[r]+=counts[k]*RATES[k][r]*7;}
+document.getElementById('d-'+k).textContent=fmt(counts[k]*RATES[k].mid);
+document.getElementById('w-'+k).textContent=fmt(counts[k]*RATES[k].mid*7);}
+document.getElementById('weekly').textContent='≈ '+fmt(totals.mid)+' tokens / week';
+document.getElementById('range').textContent='Plausible range: '+fmt(totals.low)+' – '+fmt(totals.high)+' tokens per week ('+fmt(totals.mid/7)+' per day, mid estimate).';
+var band=totals.mid<15e6?'Light':(totals.mid<=70e6?'Moderate':'Heavy');
+document.getElementById('band').textContent='Usage band: '+band+' (Light < 15M/week, Moderate 15M–70M, Heavy > 70M).';
+var v=document.getElementById('verdict');
+if(allowance>0){var pct=totals.mid/allowance*100;
+document.getElementById('barfill').style.width=Math.min(100,pct)+'%';
+document.getElementById('pct').textContent='That is about '+pct.toFixed(0)+'% of the '+fmt(allowance)+'-token weekly allowance entered above (example value — check your app).';
+if(pct<70){v.className='verdict ok';v.textContent='Verdict: a free weekly allowance of that size would likely be enough, with headroom.';}
+else if(pct<=100){v.className='verdict tight';v.textContent='Verdict: tight — the mid estimate fits, but busy days or the high end of the range would run over. An invite bonus would help.';}
+else{v.className='verdict over';v.textContent='Verdict: likely not enough on the free weekly allowance alone — expect to hit the limit before the week ends. Consider redeeming an invite code or trimming scheduled tasks.';}}
+else{document.getElementById('barfill').style.width='0';document.getElementById('pct').textContent='Enter a weekly allowance above to compare against it.';v.className='verdict tight';v.textContent='Verdict: based on the band alone, this is '+band.toLowerCase()+' usage.';}
+}
+['turns','pages','tasks','allowance'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-preset').split(',');document.getElementById('turns').value=p[0];document.getElementById('pages').value=p[1];document.getElementById('tasks').value=p[2];calc();});});
+document.getElementById('copy').addEventListener('click',function(){var done=function(){document.getElementById('copied').textContent='Copied!';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('RDEE0I').then(done,done);}else{var t=document.createElement('textarea');t.value='RDEE0I';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}});
+calc();
+</script>
+</body>
+</html>
